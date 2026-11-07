@@ -51,4 +51,11 @@ Las Entregas 0 a 3 se organizaron con las épicas y sprints del [plan de la Entr
 | [B8a · Contrato REST v1.1.0 (OpenAPI)](https://github.com/JoniMora/final-pdc/issues/15) | Constanza |
 | [B8b · Contrato de mensajería (AsyncAPI y JSON Schema)](https://github.com/JoniMora/final-pdc/issues/16) | Jonathan |
 
+**Avance al 07/11/2026:**
+
+- Hecho: G2 (protección de `main` con aprobación del otro integrante, CODEOWNERS y checks del CI).
+- En revisión en la [PR #57](https://github.com/JoniMora/final-pdc/pull/57): G9, G6, B3, B4, B8a y B8b, junto con toda la Entrega 4 (E4-1 a E4-13). Se adelantaron al sprint porque la entrega se resolvió completa en una sola rama.
+- En curso: B1. El módulo `compartido/` ya tiene la validación contra los contratos; falta unificar las conexiones a MySQL y RabbitMQ.
+- Pendientes: G4 (vistas del tablero), G8 (releases de las entregas anteriores) y B7 (partir el compose, que requiere Docker Compose 2.20).
+
 **Revisión y retrospectiva:** pendiente.
