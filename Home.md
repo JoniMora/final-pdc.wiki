@@ -14,7 +14,7 @@ Una API pública multi-tenant que asigna cupos limitados bajo alta concurrencia 
 | Requerimientos | [Issues](https://github.com/JoniMora/final-pdc/issues) agrupados por [milestone](https://github.com/JoniMora/final-pdc/milestones) (uno por entrega) |
 | Tablero Scrum | [Reserva de cupos · Grupo 15](https://github.com/users/JoniMora/projects/1) · [[Tablero y sprints]] |
 | Orden de trabajo y dependencias | [[Plan de trabajo]] |
-| Contrato de la API | [`contrato/openapi.yaml`](https://github.com/JoniMora/final-pdc/blob/main/reserva-cupos/contrato/openapi.yaml) (la documentación publicada llega con la E4) |
+| Contratos de interfaz | [[Contratos]] · documentación publicada en https://jonimora.github.io/final-pdc/ |
 | Decisiones tomadas | [[Decisiones]] |
 
 ## Estado de las entregas
@@ -25,7 +25,7 @@ Una API pública multi-tenant que asigna cupos limitados bajo alta concurrencia 
 | 1 · Propuesta de arquitectura | 1 · Introducción | `v1.2-propuesta-arquitectura` | Aprobada |
 | 2 · Infraestructura | 2 · Infraestructura | `v2.1-infraestructura` | Aprobada |
 | 3 · Comunicación | 3 · Comunicación y sincronización | `v3-comunicacion` | Aprobada |
-| 4 · Contratos y descubrimiento | 4 · Middleware y componentes | `v4-middleware` | En preparación (Fase 0 · Bases) |
+| 4 · Contratos y descubrimiento | 4 · Middleware y componentes | `v4-middleware` | En revisión (PR abierta) |
 | 5 · Seguridad y confiabilidad | 5 · Seguridad y confiabilidad | `v5-seguridad` | Pendiente |
 | 6 · Patrones y escalabilidad | 6 · Patrones y escalabilidad | `v6-escalabilidad` | Pendiente |
 | Final · Integración y defensa | Las seis capas | `v7-final` | Pendiente |

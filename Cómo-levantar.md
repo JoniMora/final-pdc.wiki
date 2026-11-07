@@ -34,7 +34,8 @@ docker compose exec mysql-primary mysql -uroot -proot_local_2026 \
 
 | Qué | Dónde |
 |---|---|
-| API v1 | http://localhost:3000 (pasa a entrar por Traefik en la E4) |
+| API v1 (a través de Traefik) | http://localhost:3000 |
+| Panel de Traefik: servicios descubiertos | http://localhost:8080 |
 | Aula | http://localhost:3001 |
 | RabbitMQ (administración) | http://localhost:15672 |
 
@@ -46,4 +47,6 @@ docker compose run --rm k6 run -e API_KEY=$CLAVE /pruebas/carga/rafaga.js
 
 Cómo crear un tenant y obtener su clave: sección *Tenants y claves de API* del README de `reserva-cupos`.
 
-> Esta página se actualiza cuando cambian los pasos: secretos en `.env` (B6), réplica automática (B5), gateway (E4-8) y arranque con un comando (F1).
+Pruebas de los contratos (Schemathesis, Prism y oasdiff): sección *Pruebas* del README de `reserva-cupos`.
+
+> Esta página se actualiza cuando cambian los pasos: secretos en `.env` (B6), réplica automática (B5) y arranque con un comando (F1).
