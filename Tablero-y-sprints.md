@@ -1,0 +1,54 @@
+# Tablero y sprints
+
+Trabajamos con Scrum simplificado: sprints de una semana y un tablero visible en [GitHub Projects](https://github.com/users/JoniMora/projects/1).
+
+## El tablero
+
+| Status | Significa |
+|---|---|
+| Backlog | Definido, sin sprint asignado |
+| Sprint | Comprometido para el sprint actual |
+| En curso | Alguien lo está haciendo (tiene responsable y rama) |
+| En revisión | PR abierta, esperando la aprobación del otro integrante |
+| Hecho | PR mergeada o tarea terminada (ver [[Definición de Hecho]]) |
+
+Además de Status, cada issue tiene:
+
+- **Milestone**: la entrega a la que pertenece.
+- **Sprint**: iteración semanal.
+- **Estimación**: puntos relativos (1, 2, 3, 5 u 8).
+- **Assignees**: quién lo hace. En las tareas compartidas figuran los dos.
+- **Dependencias**: qué lo bloquea y a qué bloquea (ver [[Plan de trabajo]]).
+
+## Ceremonias
+
+- **Planificación** (inicio del sprint): se eligen issues del Backlog respetando las dependencias, se confirma el responsable y pasan a **Sprint**.
+- **Seguimiento**: cada uno mueve sus issues al empezar (En curso) y al abrir la PR (En revisión).
+- **Revisión y retrospectiva** (fin del sprint): qué se cerró, qué se demostró y qué cambiamos. Se registra abajo.
+
+## Registro de sprints
+
+### Sprints 0 a 3 (antes del tablero)
+
+Las Entregas 0 a 3 se organizaron con las épicas y sprints del [plan de la Entrega 0](https://github.com/JoniMora/final-pdc/blob/main/docs/entrega-0/Entrega0-Plan-del-proyecto.pdf). Quedaron registradas en los milestones *E2 · Infraestructura* y *E3 · Comunicación* (PR #1 y #2, aprobadas por la cátedra y sin devoluciones pendientes).
+
+### Sprint 4 · Bases
+
+**Objetivo:** dejar `main` protegido, los contratos v1.1 aprobados y las bases técnicas listas para que E4 se pueda trabajar en paralelo.
+
+**Comprometido:**
+
+| Issue | Responsable |
+|---|---|
+| [G2 · Proteger la rama main](https://github.com/JoniMora/final-pdc/issues/3) | Jonathan |
+| [G9 · Ignorar el material de contexto de la cátedra](https://github.com/JoniMora/final-pdc/issues/4) | Jonathan |
+| [G6 · Plantillas de issue y PR, y CODEOWNERS](https://github.com/JoniMora/final-pdc/issues/5) | Constanza |
+| [G4 · Vistas y automatizaciones del tablero](https://github.com/JoniMora/final-pdc/issues/6) | Jonathan |
+| [G8 · Releases de las entregas ya etiquetadas](https://github.com/JoniMora/final-pdc/issues/7) | Constanza |
+| [B7 · Dividir docker-compose.yml con include](https://github.com/JoniMora/final-pdc/issues/8) | Jonathan |
+| [B1 · Módulo compartido para los servicios](https://github.com/JoniMora/final-pdc/issues/9) | Jonathan |
+| [B3 · Arnés de pruebas en todos los servicios](https://github.com/JoniMora/final-pdc/issues/11) | Constanza |
+| [B8a · Contrato REST v1.1.0 (OpenAPI)](https://github.com/JoniMora/final-pdc/issues/15) | Constanza |
+| [B8b · Contrato de mensajería (AsyncAPI y JSON Schema)](https://github.com/JoniMora/final-pdc/issues/16) | Jonathan |
+
+**Revisión y retrospectiva:** pendiente.
