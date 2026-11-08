@@ -42,13 +42,13 @@ Las Entregas 0 a 3 se organizaron con las épicas y sprints del [plan de la Entr
 |---|---|
 | [G2 · Proteger la rama main](https://github.com/JoniMora/final-pdc/issues/3) | Jonathan |
 | [G9 · Ignorar el material de contexto de la cátedra](https://github.com/JoniMora/final-pdc/issues/4) | Jonathan |
-| [G6 · Plantillas de issue y PR, y CODEOWNERS](https://github.com/JoniMora/final-pdc/issues/5) | Constanza |
+| [G6 · Plantillas de issue y PR, y CODEOWNERS](https://github.com/JoniMora/final-pdc/issues/5) | Jonathan |
 | [G4 · Vistas y automatizaciones del tablero](https://github.com/JoniMora/final-pdc/issues/6) | Jonathan |
 | [G8 · Releases de las entregas ya etiquetadas](https://github.com/JoniMora/final-pdc/issues/7) | Constanza |
 | [B7 · Dividir docker-compose.yml con include](https://github.com/JoniMora/final-pdc/issues/8) | Jonathan |
 | [B1 · Módulo compartido para los servicios](https://github.com/JoniMora/final-pdc/issues/9) | Jonathan |
-| [B3 · Arnés de pruebas en todos los servicios](https://github.com/JoniMora/final-pdc/issues/11) | Constanza |
-| [B8a · Contrato REST v1.1.0 (OpenAPI)](https://github.com/JoniMora/final-pdc/issues/15) | Constanza |
+| [B3 · Arnés de pruebas en todos los servicios](https://github.com/JoniMora/final-pdc/issues/11) | Jonathan |
+| [B8a · Contrato REST v1.1.0 (OpenAPI)](https://github.com/JoniMora/final-pdc/issues/15) | Jonathan |
 | [B8b · Contrato de mensajería (AsyncAPI y JSON Schema)](https://github.com/JoniMora/final-pdc/issues/16) | Jonathan |
 
 **Avance al 07/11/2026:**
