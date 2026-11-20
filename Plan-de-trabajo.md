@@ -9,6 +9,8 @@ Orden en que se resuelven los requerimientos. Cada uno es un issue del repositor
 
 Ya resuelto el 07/11/2026: merge de las PR #1 y #2, milestones, etiquetas y el tablero. E0 a E3 no tuvieron devoluciones de la cátedra.
 
+**Estado al 20/11/2026:** cerradas la Fase 0 (salvo B1, B2, B6 y G4), la E4, la E5 y la E6, con su tag y release. Queda la fase final: F1 (falta probar el comando único en la máquina de Constanza), F2 (ensayos de la demo), F4 (ensayo cruzado) y F5 (cierre); F3 está resuelto.
+
 ## Fase 0 · Bases
 
 | Paso | Requerimiento | Responsable | Bloqueado por | Bloquea a |

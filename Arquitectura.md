@@ -14,24 +14,30 @@ Resumen para orientarse. El detalle completo (modelo 4+1, contrato v1 y matriz d
 
 ![Diagrama de despliegue](https://github.com/JoniMora/final-pdc/blob/main/docs/entrega-1/arquitectura.png?raw=true)
 
+El diagrama es el de la Entrega 1; los componentes marcados se agregaron después.
+
 | Contenedor | Rol |
 |---|---|
-| `api` | API pública v1: autenticación por tenant, admisión, consultas, listado y feed |
+| `traefik` | Gateway y descubrimiento de servicios: encuentra las instancias de la API y balancea (E4). Única entrada, por HTTPS |
+| `socket-proxy` | Solo lecturas de la API de Docker para Traefik (E5) |
+| `api` | API pública v1 y administración de tenants. Sin estado propio: escala horizontalmente (E6) |
 | `relay` | Outbox: secuenciador del feed, publicador y barredor |
-| `worker` | Comandos `reservar` (y `cancelar` desde la E4): asignación atómica e idempotente |
-| `notificador` | Webhooks firmados con reintentos escalonados (desde la E4) |
-| `rabbitmq` | Comandos, entregas de webhooks, colas de espera y DLQ |
+| `worker` | Comandos `reservar` y `cancelar`: asignación atómica e idempotente. Uno por partición de comandos (E6) |
+| `notificador` | Webhooks firmados con reintentos escalonados y circuit breaker por tenant (E6) |
+| `rabbitmq` | Comandos particionados por actividad, entregas de webhooks, colas de espera y DLQ |
 | `mysql-primary` / `mysql-replica` | Persistencia del servicio, réplica semisíncrona en solo lectura |
+| `redis` | Límite de tasa global y caché de autenticación de la API (E6) |
+| `prometheus` / `grafana` | Métricas de todos los componentes y dashboard (E6) |
 | `aula` / `aula-db` | Cliente de referencia (e-learning) con su propia base PostgreSQL |
 
-Tres redes: `publica` (simula internet), `interna` (broker y bases del servicio) y `tenant` (privada del cliente). La única interfaz entre el servicio y sus consumidores es HTTP, en ambos sentidos.
+Cuatro redes: `publica` (simula internet), `interna` (broker y bases del servicio), `tenant` (privada del cliente) y `docker` (solo Traefik y el proxy del socket). La única interfaz entre el servicio y sus consumidores es HTTP, en ambos sentidos, y desde la Entrega 5 todo enlace va cifrado con TLS.
 
-## Lo que se suma en las próximas entregas
+## Qué agregó cada entrega
 
-| Entrega | Se agrega |
+| Entrega | Se agregó |
 |---|---|
-| E4 | Contratos formales (OpenAPI + AsyncAPI) verificados en CI, y **Traefik** como gateway con descubrimiento de servicios |
-| E5 | Usuarios con JWT en Aula, permisos por clave, TLS en todos los saltos y failover del primario probado |
-| E6 | Particionado por actividad, Redis, Circuit Breaker, Prometheus y Grafana, y escalado horizontal |
+| E4 | Contratos formales (OpenAPI y AsyncAPI) verificados en CI, Traefik con descubrimiento de servicios, cancelación y webhooks firmados |
+| E5 | Login de personas y roles en Aula, permisos por clave, administración de tenants, límite de tasa, TLS en todos los saltos, matriz de fallos y failover medido |
+| E6 | Redis (límite global y caché), particiones por actividad, circuit breaker por tenant, admisión por lotes, Prometheus y Grafana, carga y fallos medidos con k6 |
 
-Las razones de cada elección están en [[Decisiones]].
+Las razones de cada elección están en [[Decisiones]]; los patrones, con su evidencia, en el [documento de patrones](https://github.com/JoniMora/final-pdc/blob/main/docs/entrega-6/patrones.md).

@@ -1,52 +1,53 @@
 # Cómo levantar el sistema
 
-La guía completa, con las pruebas de cada canal, está en [`reserva-cupos/README.md`](https://github.com/JoniMora/final-pdc/blob/main/reserva-cupos/README.md). Esta página es el resumen para arrancar.
+La guía completa, con las pruebas de cada entrega, está en [`reserva-cupos/README.md`](https://github.com/JoniMora/final-pdc/blob/main/reserva-cupos/README.md). Esta página es el resumen para arrancar.
 
 ## Requisitos
 
-- Docker Desktop con Docker Compose v2.
+- Docker Desktop con Docker Compose 2.17 o superior.
+- Node.js 22 o superior.
+- OpenSSL (en Windows sirve el que trae Git).
 - Git.
 
-## Arranque
+## Todo con un comando
 
 ```shell
 git clone https://github.com/JoniMora/final-pdc.git
 cd final-pdc/reserva-cupos
-
-# Desde volúmenes vacíos (necesario si venís de una entrega anterior)
-docker compose down -v
-
-docker compose up --build -d
-docker compose ps -a
-
-# Configurar la réplica (paso manual hasta que se resuelva B5)
-docker compose exec -T mysql-replica sh -c "mysql -uroot -proot_local_2026 < /configurar-replica.sql"
+node scripts/sistema.js demo                    # una partición de comandos
+node scripts/sistema.js demo --particiones 4    # cuatro, como las pruebas de la Entrega 6
 ```
 
-Verificación de la replicación semisíncrona:
-
-```shell
-docker compose exec mysql-primary mysql -uroot -proot_local_2026 \
-  -e "SHOW GLOBAL STATUS LIKE 'Rpl_semi_sync_source_status'"
-```
+Genera los certificados de una CA local y las credenciales en `seguridad/local/` (fuera de Git), levanta todo con TLS, configura la réplica y Grafana, crea un tenant para la demo y comprueba que la API, Aula, la replicación semisincrónica, las particiones y Prometheus respondan. Termina con "Listo para la demo". No borra volúmenes; si venís de la Entrega 4 o anterior, empezá con `docker compose down -v`.
 
 ## Accesos locales
 
+Todo por HTTPS con la CA local: para que el navegador no advierta, confiar en `seguridad/local/ca.crt`. Las credenciales están en `seguridad/local/accesos-locales.txt`.
+
 | Qué | Dónde |
 |---|---|
-| API v1 (a través de Traefik) | http://localhost:3000 |
-| Panel de Traefik: servicios descubiertos | http://localhost:8080 |
-| Aula | http://localhost:3001 |
-| RabbitMQ (administración) | http://localhost:15672 |
+| API v1 y administración (por Traefik) | https://localhost:3000 |
+| Aula | https://localhost:3001 |
+| Panel de Traefik | https://localhost:8080/dashboard/ |
+| RabbitMQ (administración) | https://localhost:15672 |
+| Prometheus | https://localhost:9090 |
+| Grafana | https://localhost:3002 |
 
-## Pruebas de carga
+## La demo
 
 ```shell
-docker compose run --rm k6 run -e API_KEY=$CLAVE /pruebas/carga/rafaga.js
+node pruebas/final/escenario-mas-uno.js --pausas
 ```
 
-Cómo crear un tenant y obtener su clave: sección *Tenants y claves de API* del README de `reserva-cupos`.
+El escenario +1: 500 alumnos sobre una materia de 10 cupos con la base de Aula caída. Ver [[Ensayos de la demo]].
 
-Pruebas de los contratos (Schemathesis, Prism y oasdiff): sección *Pruebas* del README de `reserva-cupos`.
+## Pruebas
 
-> Esta página se actualiza cuando cambian los pasos: secretos en `.env` (B6), réplica automática (B5) y arranque con un comando (F1).
+| Qué | Comando |
+|---|---|
+| Pruebas de cada componente | `npm test` en cada carpeta de `servicios/`, `clientes/aula` y `compartido` |
+| Seguridad (API, Aula y cifrado) | `node scripts/sistema.js seguridad` |
+| Matriz de fallos y failover | `node scripts/sistema.js fallos` |
+| Carga (k6) y escalabilidad | `node scripts/verificar-e6.js carga` y las demás de la Entrega 6 |
+
+El CI corre todo en cada PR, empezando por `sistema.js demo` desde volúmenes vacíos.

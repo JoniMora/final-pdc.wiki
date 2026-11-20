@@ -59,3 +59,23 @@ Las Entregas 0 a 3 se organizaron con las épicas y sprints del [plan de la Entr
 - Pendientes: G4 (vistas del tablero), G8 (releases de las entregas anteriores) y B7 (partir el compose, que requiere Docker Compose 2.20).
 
 **Revisión y retrospectiva:** pendiente.
+
+### Sprint 5 · Entrega 5 (08/11 a 14/11)
+
+**Objetivo:** seguridad y confiabilidad. [PR #58](https://github.com/JoniMora/final-pdc/pull/58), mergeada el 20/11 con el tag y la release `v5-seguridad`; issues E5-1 a E5-15 cerrados.
+
+### Sprint 6 · Entrega 6 (15/11 a 20/11)
+
+**Objetivo:** patrones y escalabilidad. [PR #59](https://github.com/JoniMora/final-pdc/pull/59), mergeada el 20/11 con el tag y la release `v6-escalabilidad`; issues E6-1 a E6-7 cerrados. En el mismo sprint se publicaron las releases de las entregas anteriores (G8) y se cerraron B5 y B7.
+
+### Sprint 7 · Integración final (20/11 a 29/11)
+
+**Objetivo:** demo ensayada, defensa y cierre (`v7-final`).
+
+| Issue | Responsable | Estado |
+|---|---|---|
+| [F1 · Levantar todo con un comando](https://github.com/JoniMora/final-pdc/issues/52) | Jonathan | `sistema.js demo`; falta probarlo en la máquina de Constanza |
+| [F2 · Demo del escenario +1 ensayada](https://github.com/JoniMora/final-pdc/issues/53) | Ambos | Script y guion listos; faltan los dos ensayos completos y el video |
+| [F3 · Devoluciones](https://github.com/JoniMora/final-pdc/issues/54) | Ambos | Cerrado: no hay devoluciones pendientes |
+| [F4 · Guía de defensa y ensayo cruzado](https://github.com/JoniMora/final-pdc/issues/55) | Ambos | Guía lista; falta el ensayo cruzado |
+| [F5 · Cierre del proyecto](https://github.com/JoniMora/final-pdc/issues/56) | Ambos | Pendiente |
