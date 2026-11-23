@@ -29,6 +29,7 @@ El diagrama es el de la Entrega 1; los componentes marcados se agregaron despué
 | `redis` | Límite de tasa global y caché de autenticación de la API (E6) |
 | `prometheus` / `grafana` | Métricas de todos los componentes y dashboard (E6) |
 | `aula` / `aula-db` | Cliente de referencia (e-learning) con su propia base PostgreSQL |
+| `canchas` / `eventos` | Dos clientes de referencia livianos (final): turnos de fútbol 5 y entradas a eventos. Un mismo código con dos perfiles, un tenant cada uno, sin base propia: arman su vista con el feed y los webhooks |
 
 Cuatro redes: `publica` (simula internet), `interna` (broker y bases del servicio), `tenant` (privada del cliente) y `docker` (solo Traefik y el proxy del socket). La única interfaz entre el servicio y sus consumidores es HTTP, en ambos sentidos, y desde la Entrega 5 todo enlace va cifrado con TLS.
 
@@ -39,5 +40,6 @@ Cuatro redes: `publica` (simula internet), `interna` (broker y bases del servici
 | E4 | Contratos formales (OpenAPI y AsyncAPI) verificados en CI, Traefik con descubrimiento de servicios, cancelación y webhooks firmados |
 | E5 | Login de personas y roles en Aula, permisos por clave, administración de tenants, límite de tasa, TLS en todos los saltos, matriz de fallos y failover medido |
 | E6 | Redis (límite global y caché), particiones por actividad, circuit breaker por tenant, admisión por lotes, Prometheus y Grafana, carga y fallos medidos con k6 |
+| Final | Todo con un comando (`sistema.js demo`), failover del primario con un comando, Canchas y Eventos: tres clientes a la vez, con métricas por tenant en Grafana |
 
 Las razones de cada elección están en [[Decisiones]]; los patrones, con su evidencia, en el [documento de patrones](https://github.com/JoniMora/final-pdc/blob/main/docs/entrega-6/patrones.md).
