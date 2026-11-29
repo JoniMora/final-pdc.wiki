@@ -19,6 +19,7 @@ Un **ensayo completo** es la demo de punta a punta, con los dos integrantes, en 
 | Fecha | Tipo | Quiénes | Equipo | Duración | Resultado | Registro | Qué ajustar |
 |---|---|---|---|---|---|---|---|
 | 20/11/2026 | Corrida técnica | Jonathan | macOS | 2 min | Aprobado: 500 admitidas, aula-db caída 12 s, 10/490/0, Aula igual al servicio 6,6 s después de volver | `docs/final/ensayos/2026-11-20T18-51-46.txt` | — |
+| 25/11/2026 | Arranque en Windows (#52) | Constanza | Windows, PowerShell en IntelliJ | Una ejecución | Aprobado: `restaurar --particiones 4` desde volúmenes vacíos llegó a "Listo para la demo" sin reintentos y el recorrido funcional pasó completo | [`docs/final/ensayos/2026-11-25-windows-arranque.md`](https://github.com/JoniMora/final-pdc/blob/main/docs/final/ensayos/2026-11-25-windows-arranque.md) | Se conservó `seguridad/local/`: falta probar la generación de certificados desde cero |
 | | Ensayo completo 1 | | | | | | |
 | | Ensayo completo 2 | | | | | | |
 
