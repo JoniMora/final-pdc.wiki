@@ -1,6 +1,6 @@
 # Cómo levantar el sistema
 
-La guía completa, con las pruebas de cada entrega, está en [`reserva-cupos/README.md`](https://github.com/JoniMora/final-pdc/blob/main/reserva-cupos/README.md). Esta página es el resumen para arrancar.
+La guía completa está en [operación](https://github.com/JoniMora/final-pdc/blob/main/docs/operacion.md) (accesos, tenants, failover y problemas frecuentes) y las pruebas, en [pruebas](https://github.com/JoniMora/final-pdc/blob/main/docs/pruebas.md). Esta página es el resumen para arrancar.
 
 ## Requisitos
 

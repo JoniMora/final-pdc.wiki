@@ -1,6 +1,6 @@
 # Arquitectura
 
-Resumen para orientarse. El detalle completo (modelo 4+1, contrato v1 y matriz de fallos) está en el [informe de la Entrega 1](https://github.com/JoniMora/final-pdc/blob/main/docs/entrega-1/informe.md) y en el [README](https://github.com/JoniMora/final-pdc#readme).
+Resumen para orientarse. El detalle completo (modelo 4+1, contrato v1 y matriz de fallos) está en el [informe de la Entrega 1](https://github.com/JoniMora/final-pdc/blob/main/docs/entrega-1/informe.md) y en el [documento de arquitectura](https://github.com/JoniMora/final-pdc/blob/main/docs/arquitectura.md).
 
 ## La idea en cinco puntos
 

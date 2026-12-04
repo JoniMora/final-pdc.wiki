@@ -10,6 +10,7 @@ Una API pública multi-tenant que asigna cupos limitados bajo alta concurrencia 
 | Qué | Dónde |
 |---|---|
 | Propuesta, arquitectura e instrucciones | [README del repositorio](https://github.com/JoniMora/final-pdc#readme) · [[Arquitectura]] · [[Cómo levantar]] |
+| Documentación del sistema | [Índice](https://github.com/JoniMora/final-pdc/blob/main/docs/README.md): [arquitectura](https://github.com/JoniMora/final-pdc/blob/main/docs/arquitectura.md), [operación](https://github.com/JoniMora/final-pdc/blob/main/docs/operacion.md) y [pruebas](https://github.com/JoniMora/final-pdc/blob/main/docs/pruebas.md) |
 | Patrones de diseño distribuido | [Documento de patrones](https://github.com/JoniMora/final-pdc/blob/main/docs/entrega-6/patrones.md) (Entrega 6) |
 | Documento de cada módulo | [`/docs`](https://github.com/JoniMora/final-pdc/tree/main/docs): una carpeta por entrega, versionada con su tag |
 | Requerimientos | [Issues](https://github.com/JoniMora/final-pdc/issues) agrupados por [milestone](https://github.com/JoniMora/final-pdc/milestones) (uno por entrega) |
